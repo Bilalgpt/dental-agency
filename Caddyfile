@@ -1,0 +1,12 @@
+# Serve the static site on the port Railway assigns ($PORT), 8080 locally.
+:{$PORT:8080}
+
+root * /srv
+encode gzip
+file_server
+
+# Friendly 404 fallback to the homepage
+handle_errors {
+	rewrite * /index.html
+	file_server
+}
